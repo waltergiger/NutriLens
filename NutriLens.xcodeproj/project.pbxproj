@@ -1,0 +1,673 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		15F6EC5A801A4256AAD8A42E /* NutritionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92D31E38FB724F878E11EB8A /* NutritionService.swift */; };
+		23E1B41F76E04D7AB4527917 /* NutriLensApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82161B3ADB4140D1A473F4DD /* NutriLensApp.swift */; };
+		2692657AEA5744368644BEC8 /* CameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0BE337B3DA04DCA8FED31F7 /* CameraPreviewView.swift */; };
+		28E9F5D8C2E24799B93D5028 /* FoodRecognitionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7729C8E5EEBC4679AE8A8F85 /* FoodRecognitionService.swift */; };
+		2ACC6AAC9A9D4571A1DB14A2 /* NutritionData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F753CCE07384897BAA61EBE /* NutritionData.swift */; };
+		324E12B900B84E09AA13CEC3 /* DashboardViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A2B5B7042DC4653BBF46282 /* DashboardViewModelTests.swift */; };
+		38843B6F72DA442CB9B99429 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E1309244BE4651B5C326FF /* DashboardViewModel.swift */; };
+		3F4B9BB903314C8490FB2D9C /* MealLoggerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3169354D7D9448ABB3A56B0C /* MealLoggerSheet.swift */; };
+		429E5C5E83D3408DB64480CD /* FoodLogRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53EA916496FA42F1878F5D13 /* FoodLogRepository.swift */; };
+		4311217D22AD4D0EB88F420C /* BudgetRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E207DB65C524B58A14575E2 /* BudgetRingView.swift */; };
+		4A54FA14BE14458893CEA3FE /* FoodEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3F5E9AB5BD14E69A73A5249 /* FoodEntry.swift */; };
+		4D8DF723E00D4457BA62F08F /* MealCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79B7B39CE1F4BBBA491A98E /* MealCardView.swift */; };
+		5645F8D3E7EE40648849A4C5 /* FoodCandidate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67435D89A5084ABB9E39E4B3 /* FoodCandidate.swift */; };
+		57B9347EA88A4A70B22C475E /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6543434250BA47069F138367 /* CameraView.swift */; };
+		5A0B6800B8B0414391257EFA /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769C49D64DBE423BABB466D8 /* SettingsViewModel.swift */; };
+		5A720A59BD134DAEAE2124DB /* ResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 533A3F6BFC81496984D2321A /* ResultsView.swift */; };
+		69663C282EDC496E97EF9B9C /* HealthKitIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7403C2B11E414EE1AED882F3 /* HealthKitIntegrationTests.swift */; };
+		8009F3CBD7E44071B71D5593 /* Meal.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5563BB88DBD45D9881F9C7D /* Meal.swift */; };
+		83808C19D21B471C8C6B6877 /* FoodLogRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42A47E104653466BB968115E /* FoodLogRepositoryTests.swift */; };
+		8FFF75417F9B4DB085D15B5E /* HealthKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C1521DF2BBB4604872FB342 /* HealthKitService.swift */; };
+		B623D3A7E895469BB088827F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2667021C122745A29D36D505 /* ContentView.swift */; };
+		B88A6DEEE5334A6F9A51F98C /* NutritionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B03DDCEEED8E4A14B973708C /* NutritionServiceTests.swift */; };
+		C2E43B2542E54E76904BB058 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 476A31C1CBBB4FA4AE3D7FEF /* DashboardView.swift */; };
+		C799BEF169B549E9BB95475A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB47486FA6C34B86AFFA9075 /* SettingsView.swift */; };
+		CC51D967A56D4F2B93CB3CDD /* MealLogViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572D6E1364F846ED9BD39E63 /* MealLogViewModel.swift */; };
+		E21E68A214804D819046C61B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6F3813C1BB4F4898815D092E /* Assets.xcassets */; };
+		F65774672F994C2700F3F13A /* QRView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F65774662F994C2700F3F13A /* QRView.swift */; };
+		F6FC347A2F9573AE00D24BA0 /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 602BDEACBAD54D1B80541C9D /* HealthKit.framework */; };
+		FC01C3D0B2854354AB82FB7E /* CameraViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D785E8E7A5AA4AF094260EE3 /* CameraViewModel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		061ED09351B445F0AA6DD0DB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1B74E44A704E4A8E9E5EA233 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0BB59C20230B4FE99082AD50;
+			remoteInfo = NutriLens;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2667021C122745A29D36D505 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		2C1521DF2BBB4604872FB342 /* HealthKitService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitService.swift; sourceTree = "<group>"; };
+		3169354D7D9448ABB3A56B0C /* MealLoggerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealLoggerSheet.swift; sourceTree = "<group>"; };
+		42A47E104653466BB968115E /* FoodLogRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodLogRepositoryTests.swift; sourceTree = "<group>"; };
+		476A31C1CBBB4FA4AE3D7FEF /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		533A3F6BFC81496984D2321A /* ResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsView.swift; sourceTree = "<group>"; };
+		53EA916496FA42F1878F5D13 /* FoodLogRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodLogRepository.swift; sourceTree = "<group>"; };
+		572D6E1364F846ED9BD39E63 /* MealLogViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealLogViewModel.swift; sourceTree = "<group>"; };
+		5A2B5B7042DC4653BBF46282 /* DashboardViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModelTests.swift; sourceTree = "<group>"; };
+		602BDEACBAD54D1B80541C9D /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
+		6543434250BA47069F138367 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
+		659C43FD435643AEBAAD0475 /* NutriLens.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NutriLens.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		67435D89A5084ABB9E39E4B3 /* FoodCandidate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodCandidate.swift; sourceTree = "<group>"; };
+		6A30085CF7CE477FAE1C8A7E /* NutriLensTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NutriLensTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F3813C1BB4F4898815D092E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6F753CCE07384897BAA61EBE /* NutritionData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionData.swift; sourceTree = "<group>"; };
+		7403C2B11E414EE1AED882F3 /* HealthKitIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitIntegrationTests.swift; sourceTree = "<group>"; };
+		769C49D64DBE423BABB466D8 /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
+		7729C8E5EEBC4679AE8A8F85 /* FoodRecognitionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodRecognitionService.swift; sourceTree = "<group>"; };
+		82161B3ADB4140D1A473F4DD /* NutriLensApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutriLensApp.swift; sourceTree = "<group>"; };
+		87E1309244BE4651B5C326FF /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
+		8E207DB65C524B58A14575E2 /* BudgetRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetRingView.swift; sourceTree = "<group>"; };
+		92D31E38FB724F878E11EB8A /* NutritionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionService.swift; sourceTree = "<group>"; };
+		9396E5E377EA42239517A20F /* NutriLens.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NutriLens.entitlements; sourceTree = "<group>"; };
+		A5563BB88DBD45D9881F9C7D /* Meal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Meal.swift; sourceTree = "<group>"; };
+		A79B7B39CE1F4BBBA491A98E /* MealCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealCardView.swift; sourceTree = "<group>"; };
+		B03DDCEEED8E4A14B973708C /* NutritionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NutritionServiceTests.swift; sourceTree = "<group>"; };
+		C3F5E9AB5BD14E69A73A5249 /* FoodEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodEntry.swift; sourceTree = "<group>"; };
+		D785E8E7A5AA4AF094260EE3 /* CameraViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraViewModel.swift; sourceTree = "<group>"; };
+		E0BE337B3DA04DCA8FED31F7 /* CameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreviewView.swift; sourceTree = "<group>"; };
+		F65774662F994C2700F3F13A /* QRView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRView.swift; sourceTree = "<group>"; };
+		FB47486FA6C34B86AFFA9075 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4058AD34F18E427DB3B29DD7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F6FC347A2F9573AE00D24BA0 /* HealthKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9C8FA7723C464816983E4957 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2808E9D9C191487F9E4ADC64 = {
+			isa = PBXGroup;
+			children = (
+				7BC19B29FC354200BD6877D9 /* NutriLens */,
+				A7B142ECD72F420591B8E8F9 /* NutriLensTests */,
+				578BBECA9C05465D8D268820 /* Products */,
+				F69B7A942F95602100E5AB42 /* Recovered References */,
+			);
+			sourceTree = "<group>";
+		};
+		30887F56A5A14CB4A3FB2CF0 /* Results */ = {
+			isa = PBXGroup;
+			children = (
+				533A3F6BFC81496984D2321A /* ResultsView.swift */,
+			);
+			path = Results;
+			sourceTree = "<group>";
+		};
+		53C1C54B56404974ADF0403C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A23114C56A44488685086D3A /* Camera */,
+				30887F56A5A14CB4A3FB2CF0 /* Results */,
+				F411D430238C47DEB85A01B1 /* MealLogger */,
+				D05B805309994FA8924B6BD1 /* Dashboard */,
+				D2320CA2A1D64A96960AF3A4 /* Settings */,
+				F65774652F994BEA00F3F13A /* QR */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		578BBECA9C05465D8D268820 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				659C43FD435643AEBAAD0475 /* NutriLens.app */,
+				6A30085CF7CE477FAE1C8A7E /* NutriLensTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7BC19B29FC354200BD6877D9 /* NutriLens */ = {
+			isa = PBXGroup;
+			children = (
+				9396E5E377EA42239517A20F /* NutriLens.entitlements */,
+				82161B3ADB4140D1A473F4DD /* NutriLensApp.swift */,
+				2667021C122745A29D36D505 /* ContentView.swift */,
+				C14AA5BD32F045DEA752ACA6 /* Models */,
+				914B0E10916E47F7A139477D /* Services */,
+				9CF3C94881EC49898C29E795 /* ViewModels */,
+				53C1C54B56404974ADF0403C /* Views */,
+				6F3813C1BB4F4898815D092E /* Assets.xcassets */,
+			);
+			path = NutriLens;
+			sourceTree = "<group>";
+		};
+		914B0E10916E47F7A139477D /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				2C1521DF2BBB4604872FB342 /* HealthKitService.swift */,
+				92D31E38FB724F878E11EB8A /* NutritionService.swift */,
+				7729C8E5EEBC4679AE8A8F85 /* FoodRecognitionService.swift */,
+				53EA916496FA42F1878F5D13 /* FoodLogRepository.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		9CF3C94881EC49898C29E795 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				D785E8E7A5AA4AF094260EE3 /* CameraViewModel.swift */,
+				572D6E1364F846ED9BD39E63 /* MealLogViewModel.swift */,
+				87E1309244BE4651B5C326FF /* DashboardViewModel.swift */,
+				769C49D64DBE423BABB466D8 /* SettingsViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		A23114C56A44488685086D3A /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				E0BE337B3DA04DCA8FED31F7 /* CameraPreviewView.swift */,
+				6543434250BA47069F138367 /* CameraView.swift */,
+			);
+			path = Camera;
+			sourceTree = "<group>";
+		};
+		A7B142ECD72F420591B8E8F9 /* NutriLensTests */ = {
+			isa = PBXGroup;
+			children = (
+				7403C2B11E414EE1AED882F3 /* HealthKitIntegrationTests.swift */,
+				B03DDCEEED8E4A14B973708C /* NutritionServiceTests.swift */,
+				5A2B5B7042DC4653BBF46282 /* DashboardViewModelTests.swift */,
+				42A47E104653466BB968115E /* FoodLogRepositoryTests.swift */,
+			);
+			path = NutriLensTests;
+			sourceTree = "<group>";
+		};
+		C14AA5BD32F045DEA752ACA6 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A5563BB88DBD45D9881F9C7D /* Meal.swift */,
+				6F753CCE07384897BAA61EBE /* NutritionData.swift */,
+				67435D89A5084ABB9E39E4B3 /* FoodCandidate.swift */,
+				C3F5E9AB5BD14E69A73A5249 /* FoodEntry.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D05B805309994FA8924B6BD1 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				8E207DB65C524B58A14575E2 /* BudgetRingView.swift */,
+				A79B7B39CE1F4BBBA491A98E /* MealCardView.swift */,
+				476A31C1CBBB4FA4AE3D7FEF /* DashboardView.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		D2320CA2A1D64A96960AF3A4 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				FB47486FA6C34B86AFFA9075 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		F411D430238C47DEB85A01B1 /* MealLogger */ = {
+			isa = PBXGroup;
+			children = (
+				3169354D7D9448ABB3A56B0C /* MealLoggerSheet.swift */,
+			);
+			path = MealLogger;
+			sourceTree = "<group>";
+		};
+		F65774652F994BEA00F3F13A /* QR */ = {
+			isa = PBXGroup;
+			children = (
+				F65774662F994C2700F3F13A /* QRView.swift */,
+			);
+			path = QR;
+			sourceTree = "<group>";
+		};
+		F69B7A942F95602100E5AB42 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				602BDEACBAD54D1B80541C9D /* HealthKit.framework */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0BB59C20230B4FE99082AD50 /* NutriLens */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 749369DBFD6C4C34910E8C52 /* Build configuration list for PBXNativeTarget "NutriLens" */;
+			buildPhases = (
+				E4B881A471784879A8134D37 /* Sources */,
+				CB71AEA09DA549029DADCFF2 /* Resources */,
+				4058AD34F18E427DB3B29DD7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C12263D5C406462392CB18CE /* PBXTargetDependency */,
+			);
+			name = NutriLens;
+			productName = NutriLens;
+			productReference = 659C43FD435643AEBAAD0475 /* NutriLens.app */;
+			productType = "com.apple.product-type.application";
+		};
+		274056E2FAD34D16AE35535C /* NutriLensTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0D2B28F0002C493B8B092A20 /* Build configuration list for PBXNativeTarget "NutriLensTests" */;
+			buildPhases = (
+				9C0AD23A705D45B589A1374B /* Sources */,
+				9C8FA7723C464816983E4957 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C12263D5C406462392CB18CE /* PBXTargetDependency */,
+			);
+			name = NutriLensTests;
+			productName = NutriLensTests;
+			productReference = 6A30085CF7CE477FAE1C8A7E /* NutriLensTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1B74E44A704E4A8E9E5EA233 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 2640;
+				TargetAttributes = {
+					0BB59C20230B4FE99082AD50 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					274056E2FAD34D16AE35535C = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = 0BB59C20230B4FE99082AD50;
+					};
+				};
+			};
+			buildConfigurationList = 54225B90781946BE915B2790 /* Build configuration list for PBXProject "NutriLens" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 2808E9D9C191487F9E4ADC64;
+			productRefGroup = 578BBECA9C05465D8D268820 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0BB59C20230B4FE99082AD50 /* NutriLens */,
+				274056E2FAD34D16AE35535C /* NutriLensTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CB71AEA09DA549029DADCFF2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E21E68A214804D819046C61B /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9C0AD23A705D45B589A1374B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				69663C282EDC496E97EF9B9C /* HealthKitIntegrationTests.swift in Sources */,
+				B88A6DEEE5334A6F9A51F98C /* NutritionServiceTests.swift in Sources */,
+				324E12B900B84E09AA13CEC3 /* DashboardViewModelTests.swift in Sources */,
+				83808C19D21B471C8C6B6877 /* FoodLogRepositoryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E4B881A471784879A8134D37 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FFF75417F9B4DB085D15B5E /* HealthKitService.swift in Sources */,
+				F65774672F994C2700F3F13A /* QRView.swift in Sources */,
+				23E1B41F76E04D7AB4527917 /* NutriLensApp.swift in Sources */,
+				B623D3A7E895469BB088827F /* ContentView.swift in Sources */,
+				8009F3CBD7E44071B71D5593 /* Meal.swift in Sources */,
+				2ACC6AAC9A9D4571A1DB14A2 /* NutritionData.swift in Sources */,
+				5645F8D3E7EE40648849A4C5 /* FoodCandidate.swift in Sources */,
+				4A54FA14BE14458893CEA3FE /* FoodEntry.swift in Sources */,
+				15F6EC5A801A4256AAD8A42E /* NutritionService.swift in Sources */,
+				28E9F5D8C2E24799B93D5028 /* FoodRecognitionService.swift in Sources */,
+				429E5C5E83D3408DB64480CD /* FoodLogRepository.swift in Sources */,
+				FC01C3D0B2854354AB82FB7E /* CameraViewModel.swift in Sources */,
+				CC51D967A56D4F2B93CB3CDD /* MealLogViewModel.swift in Sources */,
+				38843B6F72DA442CB9B99429 /* DashboardViewModel.swift in Sources */,
+				5A0B6800B8B0414391257EFA /* SettingsViewModel.swift in Sources */,
+				2692657AEA5744368644BEC8 /* CameraPreviewView.swift in Sources */,
+				57B9347EA88A4A70B22C475E /* CameraView.swift in Sources */,
+				5A720A59BD134DAEAE2124DB /* ResultsView.swift in Sources */,
+				3F4B9BB903314C8490FB2D9C /* MealLoggerSheet.swift in Sources */,
+				4311217D22AD4D0EB88F420C /* BudgetRingView.swift in Sources */,
+				4D8DF723E00D4457BA62F08F /* MealCardView.swift in Sources */,
+				C2E43B2542E54E76904BB058 /* DashboardView.swift in Sources */,
+				C799BEF169B549E9BB95475A /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C12263D5C406462392CB18CE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0BB59C20230B4FE99082AD50 /* NutriLens */;
+			targetProxy = 061ED09351B445F0AA6DD0DB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		6215096675584B5F9D226D8A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited)";
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		7B22EA7D341A43A49158FDA5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 3UHW2YL226;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nutrilens.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NutriLens.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NutriLens";
+			};
+			name = Release;
+		};
+		7BFD38CF4CEB4DC19711463D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B285053ABA6D4981831596B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = NutriLens/NutriLens.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 7U482N58RN;
+				ENABLE_TESTABILITY = NO;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "NutriLens uses the camera to photograph and identify food items.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "NutriLens reads calories burned from Apple Health to adjust your daily budget.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "NutriLens can import food photos from your library.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.waltergiger.nutrilens.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D0B4788F63E4453480EE3219 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 3UHW2YL226;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nutrilens.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NutriLens.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/NutriLens";
+			};
+			name = Debug;
+		};
+		EAE679E6BF424DD9B6E3A485 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = NutriLens/NutriLens.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 7U482N58RN;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "NutriLens uses the camera to photograph and identify food items.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "NutriLens reads calories burned from Apple Health to adjust your daily budget.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "NutriLens can import food photos from your library.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.waltergiger.nutrilens.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0D2B28F0002C493B8B092A20 /* Build configuration list for PBXNativeTarget "NutriLensTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D0B4788F63E4453480EE3219 /* Debug */,
+				7B22EA7D341A43A49158FDA5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		54225B90781946BE915B2790 /* Build configuration list for PBXProject "NutriLens" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7BFD38CF4CEB4DC19711463D /* Debug */,
+				6215096675584B5F9D226D8A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		749369DBFD6C4C34910E8C52 /* Build configuration list for PBXNativeTarget "NutriLens" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EAE679E6BF424DD9B6E3A485 /* Debug */,
+				B285053ABA6D4981831596B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1B74E44A704E4A8E9E5EA233 /* Project object */;
+}
