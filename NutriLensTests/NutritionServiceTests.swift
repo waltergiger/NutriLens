@@ -43,6 +43,7 @@ final class NutritionServiceTests: XCTestCase {
     // MARK: - NutritionSource
 
     func test_source_rawValues() {
+        XCTAssertEqual(NutritionSource.swissFoodComposition.rawValue, "Swiss Food Composition")
         XCTAssertEqual(NutritionSource.openFoodFacts.rawValue, "OpenFoodFacts")
         XCTAssertEqual(NutritionSource.usda.rawValue, "USDA")
         XCTAssertEqual(NutritionSource.mock.rawValue, "Mock")

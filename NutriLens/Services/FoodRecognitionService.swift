@@ -106,6 +106,8 @@ actor FoodRecognitionService {
         {"foods":[{"name":"specific common food name","confidence":0.0}]}
         Rules:
         - Prefer specific foods over broad labels, for example "grilled chicken breast" not "meat".
+        - Prefer names that are commonly used in Switzerland, Germany, or Europe when that is the better label for the food.
+        - Avoid US-only branding or US-only food names when a European food name is more standard.
         - Include up to 6 likely edible items.
         - Use confidence from 0 to 1.
         - Do not include plates, utensils, packaging, drinks unless they are the main food item.

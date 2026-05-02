@@ -67,6 +67,23 @@ private struct USDANutrient: Decodable {
     let value: Double?
 }
 
+// MARK: - Swiss Food Composition API response shapes
+
+private struct SwissFoodSearchResult: Decodable {
+    let id: Int
+    let foodName: String
+    let categoryNames: String?
+}
+
+private struct SwissFoodValue: Decodable {
+    let value: String
+    let component: SwissFoodComponent
+}
+
+private struct SwissFoodComponent: Decodable {
+    let code: String
+}
+
 // MARK: - NutritionService
 
 actor NutritionService {
@@ -77,35 +94,87 @@ actor NutritionService {
         Bundle.main.object(forInfoDictionaryKey: "USDA_API_KEY") as? String ?? "DEMO_KEY"
     }()
 
+    private let openFoodFactsUserAgent = "NutriLens iOS App - contact@nutrilens.app"
+    private let swissAPIBaseURL = "https://api.webapp.prod.blv.foodcase-services.com/BLV_WebApp_WS/webresources/BLV-api"
+    private let europeanCountries = [
+        "switzerland",
+        "germany",
+        "austria",
+        "france",
+        "italy",
+        "belgium",
+        "netherlands",
+        "spain",
+        "portugal",
+        "luxembourg"
+    ]
+
     // MARK: - Public API
 
-    /// Fetch nutrition for a food name. Tries Open Food Facts first, falls back to USDA.
+    /// Fetch nutrition for a food name using Swiss and European databases first.
     func fetchNutrition(for query: String) async throws -> NutritionData {
-        if let data = try? await fetchFromOpenFoodFacts(query: query) {
-            return data
+        for candidateQuery in prioritizedQueries(for: query) {
+            if let data = try? await fetchFromSwissFoodComposition(query: candidateQuery) {
+                return data
+            }
+
+            if let data = try? await fetchFromOpenFoodFacts(query: candidateQuery, countries: ["switzerland"]) {
+                return data
+            }
+
+            if let data = try? await fetchFromOpenFoodFacts(query: candidateQuery, countries: ["germany"]) {
+                return data
+            }
+
+            if let data = try? await fetchFromOpenFoodFacts(query: candidateQuery, countries: europeanCountries) {
+                return data
+            }
+
+            if let data = try? await fetchFromOpenFoodFacts(query: candidateQuery, countries: nil) {
+                return data
+            }
         }
+
         return try await fetchFromUSDA(query: query)
     }
 
-    /// Fetch nutrition for a packaged food barcode from Open Food Facts.
+    /// Fetch nutrition for a packaged food barcode from Swiss/German/EU mirrors first.
     func fetchNutrition(barcode: String) async throws -> NutritionData {
-        try await fetchFromOpenFoodFacts(barcode: barcode)
+        for host in [
+            "https://ch.openfoodfacts.org",
+            "https://de.openfoodfacts.org",
+            "https://fr.openfoodfacts.org",
+            "https://it.openfoodfacts.org",
+            "https://world.openfoodfacts.org"
+        ] {
+            if let data = try? await fetchFromOpenFoodFacts(barcode: barcode, baseURL: host) {
+                return data
+            }
+        }
+
+        throw NutritionError.noResults
     }
 
     // MARK: - Open Food Facts
 
-    private func fetchFromOpenFoodFacts(query: String) async throws -> NutritionData {
+    private func fetchFromOpenFoodFacts(query: String, countries: [String]?) async throws -> NutritionData {
         var components = URLComponents(string: "https://world.openfoodfacts.org/cgi/search.pl")!
-        components.queryItems = [
+        var queryItems = [
             URLQueryItem(name: "search_terms", value: query),
             URLQueryItem(name: "json", value: "true"),
             URLQueryItem(name: "page_size", value: "5"),
             URLQueryItem(name: "fields", value: "product_name,nutriments,nutrition_grades"),
         ]
+        if let countries, !countries.isEmpty {
+            queryItems.append(URLQueryItem(name: "tagtype_0", value: "countries"))
+            queryItems.append(URLQueryItem(name: "tag_contains_0", value: "contains"))
+            queryItems.append(URLQueryItem(name: "tag_0", value: countries.joined(separator: ",")))
+        }
+        components.queryItems = queryItems
         guard let url = components.url else { throw NutritionError.invalidURL }
 
         var request = URLRequest(url: url)
-        request.setValue("NutriLens iOS App - contact@nutrilens.app", forHTTPHeaderField: "User-Agent")
+        request.setValue(openFoodFactsUserAgent, forHTTPHeaderField: "User-Agent")
         request.timeoutInterval = 15
 
         let (data, response) = try await URLSession.shared.data(for: request)
@@ -123,15 +192,15 @@ actor NutritionService {
         return nutrition(from: product, query: query)
     }
 
-    private func fetchFromOpenFoodFacts(barcode: String) async throws -> NutritionData {
-        var components = URLComponents(string: "https://world.openfoodfacts.org/api/v2/product/\(barcode).json")!
+    private func fetchFromOpenFoodFacts(barcode: String, baseURL: String) async throws -> NutritionData {
+        var components = URLComponents(string: "\(baseURL)/api/v2/product/\(barcode).json")!
         components.queryItems = [
             URLQueryItem(name: "fields", value: "product_name,nutriments,nutrition_grades"),
         ]
         guard let url = components.url else { throw NutritionError.invalidURL }
 
         var request = URLRequest(url: url)
-        request.setValue("NutriLens iOS App - contact@nutrilens.app", forHTTPHeaderField: "User-Agent")
+        request.setValue(openFoodFactsUserAgent, forHTTPHeaderField: "User-Agent")
         request.timeoutInterval = 15
 
         let (data, response) = try await URLSession.shared.data(for: request)
@@ -171,6 +240,187 @@ actor NutritionService {
             vitaminCPer100g: n?.vitamin_c_100g,
             vitaminDPer100g: n?.vitamin_d_100g
         )
+    }
+
+    // MARK: - Swiss Food Composition API
+
+    private func fetchFromSwissFoodComposition(query: String) async throws -> NutritionData {
+        for language in ["en", "de"] {
+            if let data = try? await fetchFromSwissFoodComposition(query: query, language: language) {
+                return data
+            }
+        }
+
+        throw NutritionError.noResults
+    }
+
+    private func fetchFromSwissFoodComposition(query: String, language: String) async throws -> NutritionData {
+        var components = URLComponents(string: "\(swissAPIBaseURL)/foods")!
+        components.queryItems = [
+            URLQueryItem(name: "type", value: "true"),
+            URLQueryItem(name: "search", value: query),
+            URLQueryItem(name: "lang", value: language),
+            URLQueryItem(name: "limit", value: "8")
+        ]
+        guard let url = components.url else { throw NutritionError.invalidURL }
+
+        let (data, response) = try await URLSession.shared.data(from: url)
+        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+            throw NutritionError.serverError
+        }
+
+        let foods = try JSONDecoder().decode([SwissFoodSearchResult].self, from: data)
+        let rankedFoods = foods
+            .map { (food: $0, score: swissMatchScore(for: query, candidate: $0.foodName)) }
+            .filter { $0.score > 0 }
+            .sorted {
+                if $0.score == $1.score {
+                    return $0.food.foodName.count < $1.food.foodName.count
+                }
+                return $0.score > $1.score
+            }
+            .prefix(3)
+            .map(\.food)
+
+        for food in rankedFoods {
+            if let nutrition = try? await fetchSwissFoodValues(for: food) {
+                return nutrition
+            }
+        }
+
+        throw NutritionError.noResults
+    }
+
+    private func fetchSwissFoodValues(for food: SwissFoodSearchResult) async throws -> NutritionData {
+        var components = URLComponents(string: "\(swissAPIBaseURL)/values")!
+        components.queryItems = [
+            URLQueryItem(name: "DBID", value: String(food.id)),
+            URLQueryItem(name: "componentsetid", value: "1"),
+            URLQueryItem(name: "lang", value: "en")
+        ]
+        guard let url = components.url else { throw NutritionError.invalidURL }
+
+        let (data, response) = try await URLSession.shared.data(from: url)
+        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+            throw NutritionError.serverError
+        }
+
+        let values = try JSONDecoder().decode([SwissFoodValue].self, from: data)
+        let nutrients = Dictionary(uniqueKeysWithValues: values.map { ($0.component.code, parseSwissValue($0.value)) })
+        guard let kcal = swissNutrient("ENERCC", in: nutrients) else {
+            throw NutritionError.noResults
+        }
+
+        return NutritionData(
+            foodName: food.foodName,
+            source: .swissFoodComposition,
+            nutriScore: nil,
+            kcalPer100g: kcal,
+            proteinPer100g: swissNutrient("PROT625", in: nutrients) ?? 0,
+            carbsPer100g: swissNutrient("CHO", in: nutrients) ?? 0,
+            sugarPer100g: swissNutrient("SUGAR", in: nutrients) ?? 0,
+            fatPer100g: swissNutrient("FAT", in: nutrients) ?? 0,
+            saturatedFatPer100g: swissNutrient("FASAT", in: nutrients) ?? 0,
+            fiberPer100g: swissNutrient("FIBT", in: nutrients) ?? 0,
+            sodiumPer100g: swissNutrient("NA", in: nutrients),
+            potassiumPer100g: swissNutrient("K", in: nutrients),
+            calciumPer100g: swissNutrient("CA", in: nutrients),
+            ironPer100g: swissNutrient("FE", in: nutrients),
+            vitaminAPer100g: swissNutrient("VITARAE", in: nutrients) ?? swissNutrient("VITARE", in: nutrients),
+            vitaminCPer100g: swissNutrient("VITC", in: nutrients),
+            vitaminDPer100g: swissNutrient("VITD", in: nutrients)
+        )
+    }
+
+    private func swissNutrient(_ code: String, in nutrients: [String: Double?]) -> Double? {
+        nutrients[code] ?? nil
+    }
+
+    private func parseSwissValue(_ rawValue: String) -> Double? {
+        let trimmed = rawValue.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, trimmed.lowercased() != "n.d.", trimmed.lowercased() != "tr." else {
+            return nil
+        }
+
+        let cleaned = trimmed
+            .replacingOccurrences(of: "<", with: "")
+            .replacingOccurrences(of: ">", with: "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+
+        return Double(cleaned)
+    }
+
+    private func swissMatchScore(for query: String, candidate: String) -> Int {
+        let normalizedQuery = normalizedSearchText(query)
+        let normalizedCandidate = normalizedSearchText(candidate)
+
+        if normalizedCandidate == normalizedQuery { return 500 }
+        if normalizedCandidate.hasPrefix(normalizedQuery) { return 400 }
+        if normalizedCandidate.contains(normalizedQuery) { return 300 }
+
+        let queryTokens = Set(normalizedQuery.split(separator: " ").map(String.init))
+        let candidateTokens = Set(normalizedCandidate.split(separator: " ").map(String.init))
+        let overlap = queryTokens.intersection(candidateTokens).count
+        if overlap > 0 { return overlap * 100 }
+
+        return 0
+    }
+
+    private func prioritizedQueries(for query: String) -> [String] {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return [] }
+
+        var orderedQueries = [trimmed]
+        orderedQueries.append(contentsOf: regionalAliases(for: trimmed))
+
+        var seen: Set<String> = []
+        return orderedQueries.filter { candidate in
+            let normalized = candidate.lowercased()
+            guard !normalized.isEmpty, !seen.contains(normalized) else { return false }
+            seen.insert(normalized)
+            return true
+        }
+    }
+
+    private func regionalAliases(for query: String) -> [String] {
+        let normalized = query.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
+
+        let aliases: [String: [String]] = [
+            "fries": ["pommes frites", "frites"],
+            "french fries": ["pommes frites", "frites"],
+            "potato chips": ["chips", "kartoffelchips"],
+            "chips": ["kartoffelchips"],
+            "oatmeal": ["haferbrei", "porridge"],
+            "ground beef": ["rinderhackfleisch", "hackfleisch"],
+            "mashed potatoes": ["kartoffelpuree", "kartoffelstock"],
+            "bread roll": ["brotchen", "broetchen"],
+            "cottage cheese": ["huettenkaese", "frischkaese"],
+            "granola": ["muesli"],
+            "zucchini": ["courgette"],
+            "eggplant": ["aubergine"],
+            "arugula": ["rucola"],
+            "bell pepper": ["peperoni", "paprika"],
+            "beets": ["rote bete", "randen"],
+            "cookie": ["keks", "guetzli"],
+            "donut": ["berliner"],
+            "pancakes": ["pfannkuchen", "crepes"],
+            "waffles": ["waffeln"],
+            "yogurt": ["joghurt", "yoghurt"],
+            "candy": ["suessigkeiten", "sussigkeiten"]
+        ]
+
+        return aliases[normalized] ?? []
+    }
+
+    private func normalizedSearchText(_ text: String) -> String {
+        let folded = text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: .current)
+        let separated = folded.unicodeScalars.map { scalar -> Character in
+            CharacterSet.alphanumerics.contains(scalar) ? Character(scalar) : " "
+        }
+        return String(separated)
+            .split(whereSeparator: \.isWhitespace)
+            .joined(separator: " ")
+            .lowercased()
     }
 
     // MARK: - USDA FoodData Central

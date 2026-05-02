@@ -19,6 +19,7 @@ struct SettingsView: View {
                 preferencesSection
                 dataSection
                 aboutSection
+                nutritionSourcesSection
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.large)
@@ -200,6 +201,30 @@ struct SettingsView: View {
         Section("About") {
             LabeledContent("Version", value: appVersion)
             LabeledContent("Build", value: appBuild)
+            Link("Send Feedback", destination: URL(string: "mailto:Nutrilens@evoltec.com")!)
+        }
+    }
+
+    private var nutritionSourcesSection: some View {
+        Section {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("NutriLens checks food nutrition data in this order:")
+                    .font(.subheadline)
+
+                Text("1. Swiss Food Composition Database")
+                Text("2. Open Food Facts Switzerland")
+                Text("3. Open Food Facts Germany")
+                Text("4. Open Food Facts Europe")
+                Text("5. USDA FoodData Central")
+            }
+
+            Link("Swiss Food Composition Database", destination: URL(string: "https://naehrwertdaten.ch/en/")!)
+            Link("Open Food Facts", destination: URL(string: "https://world.openfoodfacts.org/")!)
+            Link("USDA FoodData Central", destination: URL(string: "https://fdc.nal.usda.gov/")!)
+        } header: {
+            Text("Nutrition Sources")
+        } footer: {
+            Text("Photo-recognized foods use Swiss generic food data first. Barcode lookups prefer Swiss and European Open Food Facts product data before US fallback sources.")
         }
     }
 

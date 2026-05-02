@@ -42,6 +42,7 @@ struct NutritionData: Codable, Equatable {
 }
 
 enum NutritionSource: String, Codable {
+    case swissFoodComposition = "Swiss Food Composition"
     case openFoodFacts = "OpenFoodFacts"
     case usda = "USDA"
     case mock = "Mock"
